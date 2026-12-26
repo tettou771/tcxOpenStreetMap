@@ -104,25 +104,25 @@ void MapViewNode::layoutPins() {
 
 // ------------------------------------------------------------- input
 
-bool MapViewNode::onMousePress(Vec2 local, int button) {
-    if (panEnabled && button == MOUSE_BUTTON_LEFT) {
+bool MapViewNode::onMousePress(const MouseEventArgs& e) {
+    if (panEnabled && e.button == MouseButton::Left) {
         dragging_ = true;
-        dragLast_ = local;
+        dragLast_ = e.pos;
     }
-    return RectNode::onMousePress(local, button);
+    return RectNode::onMousePress(e);
 }
 
-bool MapViewNode::onMouseDrag(Vec2 local, int button) {
-    if (dragging_ && button == MOUSE_BUTTON_LEFT) {
-        map_.panByPixels(local.x - dragLast_.x, local.y - dragLast_.y);
-        dragLast_ = local;
+bool MapViewNode::onMouseDrag(const MouseDragEventArgs& e) {
+    if (dragging_ && e.button == MouseButton::Left) {
+        map_.panByPixels(e.pos.x - dragLast_.x, e.pos.y - dragLast_.y);
+        dragLast_ = e.pos;
     }
-    return RectNode::onMouseDrag(local, button);
+    return RectNode::onMouseDrag(e);
 }
 
-bool MapViewNode::onMouseRelease(Vec2 local, int button) {
-    if (button == MOUSE_BUTTON_LEFT) dragging_ = false;
-    return RectNode::onMouseRelease(local, button);
+bool MapViewNode::onMouseRelease(const MouseEventArgs& e) {
+    if (e.button == MouseButton::Left) dragging_ = false;
+    return RectNode::onMouseRelease(e);
 }
 
 } // namespace tcx::openstreetmap

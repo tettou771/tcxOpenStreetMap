@@ -63,9 +63,9 @@ public:
     void draw() override;
 
 protected:
-    bool onMousePress(tc::Vec2 local, int button) override;
-    bool onMouseDrag (tc::Vec2 local, int button) override;
-    bool onMouseRelease(tc::Vec2 local, int button) override;
+    bool onMousePress(const tc::MouseEventArgs& e) override;
+    bool onMouseDrag(const tc::MouseDragEventArgs& e) override;
+    bool onMouseRelease(const tc::MouseEventArgs& e) override;
     // Scroll comes through a separate global event; wired in setup().
 
 private:
