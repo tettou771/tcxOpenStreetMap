@@ -42,7 +42,7 @@ void tcApp::setup() {
     // Note: pin clicks themselves go to PinNode (it consumed the press), so
     // pin placement and pin interaction don't collide.
     mapPressListener_ = map_->mousePressed.listen([this](MouseEventArgs& e) {
-        if (e.button != MOUSE_BUTTON_RIGHT) return;
+        if (e.button != MouseButton::Right) return;
         LatLon p = map_->map().pixelToLatLon({e.x, e.y});
         auto pin = std::make_shared<PinNode>();
         pin->pos = p;
